@@ -31,7 +31,7 @@ Every piece looks right in isolation. The assembled system is broken, and you ca
 
 ## What this is (and what it isn't)
 
-**It is** a systems-engineering methodology for a *collection* of agent skills. Six interlocking design principles plus an empirical evaluation loop that asks: do all the pieces together cover the user×scenario space, trigger unambiguously, survive changes, and run end-to-end?
+**It is** a systems-engineering methodology for a *collection* of agent skills. Seven interlocking design principles plus an empirical evaluation loop that asks: do all the pieces together cover the user×scenario space, trigger unambiguously, survive changes, and run end-to-end?
 
 **It is NOT** another guide on how to author a single skill. Description fields, progressive disclosure, degrees of freedom, the SKILL.md format. Anthropic's official best-practices already cover that, and cover it well. Go read them first if you're writing your first skill.
 
@@ -51,7 +51,7 @@ Treat your skills like code. They have grown past the point where anything else 
 
 ---
 
-## The six principles + eval loop
+## The seven principles + eval loop
 
 1. **Persistence Gradient** - place knowledge by *frequency of use*, not importance. Every-turn goes in the core prompt. Role-specific becomes a skill. Sub-task drops to a `reference/` file.
 2. **System Coherence** - every skill traces back to a principle in the core prompt. Can't trace it? Delete it. It's floating.
@@ -59,6 +59,7 @@ Treat your skills like code. They have grown past the point where anything else 
 4. **Orthogonal Coverage** - every skill declares its boundary: `Not for X → [[sibling]]`. Triggering should be unambiguous for each system state.
 5. **Flow** - triggers are observable yes/no conditions, not descriptive labels. Intent first inside SKILL.md, then methodology.
 6. **Granularity Discipline** - too coarse, split by regime. Too thin to stand alone, merge into the parent or demote to a `reference/` file.
+7. **Self-Contained Verification** - a skill that cannot check itself ships silent failures. Every skill carries an *executable* self-check (script, fixture, or output invariant) probing its own trigger precondition, output contract, and evidence trail; it runs with the eval loop and the CI gate. Prose self-assessment does not count. A skill that cannot be mechanically probed at all must declare that limitation in its boundary.
 
 **+ Evaluation Loop** - single-skill eval asks "does this piece work?" System-level eval asks "do all pieces together cover the space, trigger unambiguously, survive changes, and run end-to-end?" Baseline without the skill first. No reproducible failure, no justification to build it.
 

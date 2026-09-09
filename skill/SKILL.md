@@ -17,29 +17,29 @@ Make the cost concrete before you start — the bill arrives in production, not 
 
 - **Trigger conflict** — You ship two skills that both fire on the same user turn. At 02:00 the agent picks the wrong one, emits the wrong handoff artifact, and the planner builds a plan on a misread intent. By morning the system has taken hundreds of actions on a false premise. The post-mortem names whoever let the triggers overlap.
 - **Coverage gap** — Friday 17:00, under release pressure, the agent hits a real state no skill owns. It reaches for "probably fine / leave it for the next pass," improvises an answer, and the deploy ships. Monday the regression suite catches it — but the Friday deploy already reached users. Whoever left that matrix cell without an owner signed off on it.
-- **Floating skill** — A skill that can't be traced to a Soul principle has nothing tying it down. You delete a sibling's reference; this skill's trigger still points at the deleted file. Three weeks later an audit shows it has been silently no-op'ing on every call since — whoever demoted the reference without checking inbound pointers owns that downtime.
+- **Floating skill** — A skill that can't be traced to a Kernel principle has nothing tying it down. You delete a sibling's reference; this skill's trigger still points at the deleted file. Three weeks later an audit shows it has been silently no-op'ing on every call since — whoever demoted the reference without checking inbound pointers owns that downtime.
 
 You sign off on the gaps and overlaps you don't surface. Carry that.
 
-**Soul anchor:** `system-as-kernel` — skills are modules, triggers are interfaces, outputs are contracts, the core prompt is the kernel. **Piece-level correctness ≠ system-level correctness.** This skill exists to serve that Soul principle: it is the design discipline that makes the assembled system coherent, not a guide to any single piece. (Traces to Soul principle `system-as-kernel`.)
+**Kernel anchor:** `system-as-kernel` — skills are modules, triggers are interfaces, outputs are contracts, the core prompt is the kernel. **Piece-level correctness ≠ system-level correctness.** This skill exists to serve that Kernel principle: it is the design discipline that makes the assembled system coherent, not a guide to any single piece. (Traces to Kernel principle `system-as-kernel`.)
 
 ## Not for · 不处理
 
 - How to write a single skill (description, progressive disclosure, degrees of freedom) → use `writing-skills` or Anthropic's official best-practices
 - SKILL.md format spec → see official docs
 
-## Six System Design Principles · 六条系统设计原则
+## Seven System Design Principles · 七条系统设计原则
 
 **1 · Persistence Gradient · 持久性梯度**
 
 Place knowledge by *frequency of use*, not importance:
-- Needed every turn → Soul (core prompt)
+- Needed every turn → Kernel (core prompt)
 - Needed for specific role/scenario → Skill  
 - Needed for certain sub-tasks within a skill → `reference/` or `scripts/`
 
 **2 · System Coherence · 系统一致性**
 
-Every skill must trace back to a principle in the core prompt. Can't trace it? Either add the missing Soul anchor, or delete the skill — it's floating.
+Every skill must trace back to a principle in the core prompt. Can't trace it? Either add the missing Kernel anchor, or delete the skill — it's floating.
 
 **3 · Regime Gating · Regime 门控**
 
@@ -58,11 +58,15 @@ Every skill declares its boundary: `Not for X → [[sibling]]`. Triggering shoul
 
 Triggers are observable yes/no conditions, not descriptive labels. Inside SKILL.md: intent first ("why this role exists / what good work looks like"), then methodology. Intent sets direction; methodology follows naturally.
 
-*Intent is direction; pressure is fuel.* A skill owns only **method**; the agent's **posture & responsibility** is a separate concern — it must be injected wherever any audit/design skill fires (at Soul level for an always-on agent, or loaded as `reference/responsibility.md` when this skill activates), never assumed to live inside a skill body. The full posture system prompt (concrete cost of failure / you are the post-mortem defendant / banned self-soothing phrases / never lower severity to hide a finding) lives there — not duplicated here.
+*Intent is direction; pressure is fuel.* A skill owns only **method**; the agent's **posture & responsibility** is a separate concern — it must be injected wherever any audit/design skill fires (at Kernel level for an always-on agent, or loaded as `reference/responsibility.md` when this skill activates), never assumed to live inside a skill body. The full posture system prompt (concrete cost of failure / you are the post-mortem defendant / banned self-soothing phrases / never lower severity to hide a finding) lives there — not duplicated here.
 
 **6 · Granularity Discipline · 粒度纪律**
 
 Standard: substantive, concise, and clear — not line count. Too coarse → split by regime. Too thin to stand alone → merge into parent or demote to reference file.
+
+**7 · Self-Contained Verification · 自包含自检**
+
+A skill that cannot check itself ships silent failures. Every skill carries an *executable* self-check — script, fixture, or output invariant — probing its own trigger precondition, output contract, and evidence trail; it runs with the system eval loop and the CI gate. Prose self-assessment does not count: eval work shows plain-text claims are exactly where automated verification breaks down, and most real defects live at the boundary between declared intent and implementation — the self-check is the tripwire parked on that boundary. Keep the check thin (one test file, one verification step — aligns with Granularity Discipline); a skill that genuinely cannot be mechanically probed must declare that in its "Not for" boundary, so the absence of a check is a recorded decision, not an oversight.
 
 ## Wisdom & experience · 经验模式（参考·非约束）
 
@@ -89,7 +93,7 @@ Single-skill evaluation asks "does this piece work?" System-level evaluation ask
 ## Pre-publish Checklist · 发布前七问（静态自洽）
 
 1. Does each skill map to a unique (user × scenario) pair?
-2. Can every skill be traced to a specific principle in the Soul?
+2. Can every skill be traced to a specific principle in the Kernel?
 3. Is triggering unambiguous for any system state?
 4. Is SKILL.md free of heavy implementation details? (Short inline examples are fine.)
 5. Does every reference file have a skill pointing to it?

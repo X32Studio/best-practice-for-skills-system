@@ -31,7 +31,7 @@ Anthropic 的官方文档教你怎么写**一个**好的 skill。它们没教你
 
 ## 这是什么（以及它不是什么）
 
-**它是**一套针对 agent skill **集合**的系统工程方法论。六条相互咬合的设计原则，加一套实证评估回路，回答的问题是：所有零件装在一起，是否覆盖了完整的 user×scenario 空间、触发是否消歧、改动后是否撑得住、能否端到端跑通？
+**它是**一套针对 agent skill **集合**的系统工程方法论。七条相互咬合的设计原则，加一套实证评估回路，回答的问题是：所有零件装在一起，是否覆盖了完整的 user×scenario 空间、触发是否消歧、改动后是否撑得住、能否端到端跑通？
 
 **它不是**又一份"怎么写好单个 skill"的指南。description 字段、progressive disclosure、degrees of freedom、SKILL.md 格式——这些 Anthropic 官方 best-practices 已经讲透，而且讲得好。如果你在写第一个 skill，先去读它。
 
@@ -51,7 +51,7 @@ Anthropic 的官方文档教你怎么写**一个**好的 skill。它们没教你
 
 ---
 
-## 六条原则 + 评估回路
+## 七条原则 + 评估回路
 
 1. **持久性梯度（Persistence Gradient）** - 按*使用频率*而非重要性来安放知识。每轮都要用的进 core prompt；角色专属的做成 skill；只在某个子任务才用的下沉到 `reference/` 文件。
 2. **系统一致性（System Coherence）** - 每个 skill 都能追溯到 core prompt 里的一条原则。追不回去？删掉它，它是浮空的。
@@ -59,6 +59,7 @@ Anthropic 的官方文档教你怎么写**一个**好的 skill。它们没教你
 4. **正交覆盖（Orthogonal Coverage）** - 每个 skill 都声明自己的边界：`Not for X → [[兄弟 skill]]`。对任意系统状态，触发都应当是消歧的。
 5. **心流（Flow）** - trigger 是可观测的 yes/no 条件，不是描述性的标签。SKILL.md 里意图在前、方法论在后。
 6. **粒度纪律（Granularity Discipline）** - 太粗就按 regime 拆。太薄撑不起独立存在就并回父 skill，或降级为 `reference/` 文件。
+7. **自包含自检（Self-Contained Verification）** - 不会自检的 skill 带着静默失败上线。每个 skill 携带一个*可执行*的自检（脚本/夹具/输出不变量），验证自己的触发前置、输出契约与证据链，随评估回路和 CI 闸一起跑；文字自我声明不算自检。确实无法机械探测的 skill，必须在边界声明里交代这一局限。
 
 **+ 评估回路（Evaluation Loop）** - 单 skill 评估问"这个零件能用吗"。系统级评估问"所有零件装在一起，是否覆盖全、触发准、改一处不坏他处、串成 pipeline 跑得通"。先把 skill 摘掉跑一遍建立基线。没有可复现的失败，就没有建它的理由。
 

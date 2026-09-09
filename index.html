@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Organize Agent Skills as a System: Stop Skill Trigger Conflicts</title>
-<meta name="description" content="How to organize agent skills as a system. Six principles to stop skill trigger conflicts and decide when to build a new skill.">
+<meta name="description" content="How to organize agent skills as a system. Seven principles to stop skill trigger conflicts and decide when to build a new skill.">
 <meta name="keywords" content="agent skills, organize agent skills, skill trigger conflict, when to build a new skill, agent skills best practices 2026, multi-skill system, claude code skills, claude skills">
 <meta name="author" content="k-r33 @ X32 Studio">
 <meta name="robots" content="index, follow">
@@ -19,7 +19,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Organize Agent Skills as a System">
-<meta name="twitter:description" content="Six principles for the whole skill collection. The systems layer Anthropic's single-skill docs do not cover.">
+<meta name="twitter:description" content="Seven principles for the whole skill collection. The systems layer Anthropic's single-skill docs do not cover.">
 
 <link rel="canonical" href="https://k-r33.github.io/best-practice-for-skill-system/">
 
@@ -28,7 +28,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Organize Agent Skills as a System",
-  "description": "A systems-engineering methodology for designing a collection of agent skills as a coherent whole. Six principles plus an empirical eval loop.",
+  "description": "A systems-engineering methodology for designing a collection of agent skills as a coherent whole. Seven principles plus an empirical eval loop.",
   "author": { "@type": "Person", "name": "k-r33", "url": "https://github.com/k-r33", "affiliation": { "@type": "Organization", "name": "X32 Studio", "url": "https://github.com/X32Studio" } },
   "publisher": { "@type": "Organization", "name": "X32 Studio", "url": "https://github.com/X32Studio" },
   "proficiencyLevel": "Advanced",
@@ -356,8 +356,8 @@
   <section class="pain" id="principles">
     <div class="wrap">
       <div class="s-head">
-        <div class="eyebrow">The methodology, in six moves</div>
-        <h2>Six principles to keep a skill collection <span class="stop">coherent</span>.</h2>
+        <div class="eyebrow">The methodology, in seven moves</div>
+        <h2>Seven principles to keep a skill collection <span class="stop">coherent</span>.</h2>
         <p class="s-lede">Each one solves a specific failure mode of an unmanaged collection. Together they form a system you can actually reason about.</p>
       </div>
       <div class="princ-grid">
@@ -367,10 +367,11 @@
         <div class="pitem"><div class="pnum">04</div><div><h3>Orthogonal Coverage</h3><p>Two skills should not overlap in scope. Forces the merge-or-split decision before you build.</p></div></div>
         <div class="pitem"><div class="pnum">05</div><div><h3>Flow</h3><p>Skills hand off cleanly along the real task path. No dead ends, no circular delegation between subagents.</p></div></div>
         <div class="pitem"><div class="pnum">06</div><div><h3>Granularity</h3><p>Right-size each skill. Kill god-skills that try to handle everything and whose trigger means nothing.</p></div></div>
+        <div class="pitem"><div class="pnum">07</div><div><h3>Self-Contained Verification</h3><p>Every skill ships an executable self-check — script, fixture, or output invariant. Prose self-assessment doesn't count; a check that can't run can't block a silent failure.</p></div></div>
       </div>
 
       <div class="eval-band">
-        <span class="eb-tag">+ 07 &middot; eval loop</span>
+        <span class="eb-tag">+ 08 &middot; eval loop</span>
         <p class="eb-body">Single-skill eval asks "does this piece work?" <b>System-level eval asks "do all pieces together cover the space, trigger unambiguously, survive changes, and run end-to-end?"</b> Baseline without the skill first. No reproducible failure, no justification to build it.</p>
       </div>
     </div>
@@ -386,7 +387,7 @@
         <pre class="codeblock" id="install-cmd"><span class="ps1">$</span> cp -r skill/ ~/.claude/skills/system-of-skills/
 <span class="c"># ask your agent:</span>
 <span class="ps1">&gt;</span> should I build a new skill, or merge into an existing one?
-<span class="ok">&#10003; system-of-skills loaded &middot; 6 principles active</span></pre>
+<span class="ok">&#10003; system-of-skills loaded &middot; 7 principles active</span></pre>
         <button class="copy-btn" id="copy-btn" type="button" aria-label="Copy install command">Copy</button>
       </div>
       <p class="install-note">No build step, no dependencies. The skill itself is plain Markdown.</p>

@@ -185,7 +185,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
   <div class="positioning">
     <div class="pos-eye">这份文档的定位 · System engineering, not single-skill authoring</div>
     <p class="pos-lead">这不是"怎么写好<strong>一个</strong> skill"的指南——progressive disclosure、description 写法、degrees of freedom 这些单个 skill 的工艺，<a href="https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Anthropic 官方 best-practices</a> 已经讲清楚了。</p>
-    <p class="pos-body">这份文档处理的是更高一层的问题：<strong>一整套 skill 加上多个 agent，如何拼成一个自洽的系统</strong>。把每个 skill 当模块、trigger 当接口、输出当契约、核心 prompt 当内核——当零件多起来、agent 开始互相编排，<strong>零件级的正确不再蕴含系统级的正确</strong>。这是系统工程：覆盖、正交、接口契约、回归、端到端验证。下面六条原则负责<strong>静态自洽</strong>，最后的评估回路负责<strong>实证验证</strong>。</p>
+    <p class="pos-body">这份文档处理的是更高一层的问题:<strong>一整套 skill 加上多个 agent,如何拼成一个自洽的系统</strong>。把每个 skill 当模块、trigger 当接口、输出当契约、核心 prompt 当内核--当零件多起来、agent 开始互相编排,<strong>零件级的正确不再蕴含系统级的正确</strong>。这是系统工程：覆盖、正交、接口契约、回归、端到端验证。下面七条原则负责<strong>静态自洽</strong>，最后的评估回路负责<strong>实证验证</strong>。</p>
   </div>
 </section>
 
@@ -193,12 +193,12 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 <section class="sec">
   <div class="scenario">
     <div class="scenario-eye">贯穿例子 · Running Example</div>
-    <p class="scenario-body">你在给一个帮你发代码的 agent 装 skill：<strong>write-tests</strong>（写测试）、<strong>review-diff</strong>（审查 diff）、<strong>debug</strong>（调试失败）、<strong>commit</strong>（提交）、<strong>refactor</strong>（重构），加一个 <strong>planner</strong> 用 workflow 把它们编排起来。每条单独看都没问题——但装在一起，问题接踵而至。下面六条原则用这套系统来演示。<br><span style="color:var(--muted)"><em>You're building a coding agent: write-tests, review-diff, debug, commit, refactor — planner-orchestrated. Each skill looks fine alone. Together, things break. The six principles below show exactly how and why.</em></span></p>
+    <p class="scenario-body">你在给一个帮你发代码的 agent 装 skill:<strong>write-tests</strong>(写测试)、<strong>review-diff</strong>(审查 diff)、<strong>debug</strong>(调试失败)、<strong>commit</strong>(提交)、<strong>refactor</strong>(重构),加一个 <strong>planner</strong> 用 workflow 把它们编排起来。每条单独看都没问题——但装在一起，问题接踵而至。下面七条原则用这套系统来演示。<br><span style="color:var(--muted)"><em>You're building a coding agent: write-tests, review-diff, debug, commit, refactor — planner-orchestrated. Each skill looks fine alone. Together, things break. The seven principles below show exactly how and why.</em></span></p>
   </div>
 
   <div class="sec-eye">核心方法论 · Core Principles</div>
-  <h2 class="sec-title">六条原则 <span style="font-family:-apple-system,sans-serif;font-size:.95rem;color:var(--muted);font-weight:400">Six Principles</span></h2>
-  <p class="sec-sub">这六条不是独立的规则，是一套相互咬合的逻辑体。每一条回答设计过程中的一个根本问题。<br><span style="color:var(--muted);font-size:.82em">Six interlocking principles — each answers one fundamental design question.</span></p>
+  <h2 class="sec-title">七条原则 <span style="font-family:-apple-system,sans-serif;font-size:.95rem;color:var(--muted);font-weight:400">Seven Principles</span></h2>
+  <p class="sec-sub">这七条不是独立的规则，是一套相互咬合的逻辑体。每一条回答设计过程中的一个根本问题。<br><span style="color:var(--muted);font-size:.82em">Seven interlocking principles — each answers one fundamental design question.</span></p>
 
   <div class="principles">
 
@@ -208,12 +208,12 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
         <div class="p-tagline">放在哪里 · 持久性梯度</div>
         <div class="p-name">常驻 → 按需 → 参考素材</div>
         <div class="p-desc">
-          知识放在哪一层，由它的<strong>使用频率</strong>决定。每轮都必须在场的东西放进核心 prompt（Soul）；某个角色/场景被激活时才需要的东西放进 skill；在 skill 激活的前提下才按概率取用的深度材料，放进 skill 下的 <em>reference/</em> 或 <em>scripts/</em> 文件夹。
+          知识放在哪一层，由它的<strong>使用频率</strong>决定。每轮都必须在场的东西放进核心 prompt（Kernel）；某个角色/场景被激活时才需要的东西放进 skill；在 skill 激活的前提下才按概率取用的深度材料，放进 skill 下的 <em>reference/</em> 或 <em>scripts/</em> 文件夹。
         </div>
         <div class="p-note">
           判断标准不是"重要不重要"，而是"多久用一次"。一个很重要但只在特定场景需要的规则，不属于 prompt——它属于 skill。放错层级的代价：太高则每轮浪费 context，太低则变成无法触达的死知识。
         </div>
-        <div class="eg"><span class="eg-bad">❌ 典型错误：</span>"提交前必须跑测试""不提交密钥"——这些宪法级规则被写进了 <code>commit</code> skill。但 <code>refactor</code>、<code>review-diff</code> 的 subagent 根本看不见 <code>commit</code>，照样提交没跑测试的代码。<br><span class="eg-good">✓ 修法：</span>宪法级规则属于 Soul；<code>commit</code> skill 只写"怎么提交"的工艺。</div>
+        <div class="eg"><span class="eg-bad">❌ 典型错误：</span>"提交前必须跑测试""不提交密钥"——这些宪法级规则被写进了 <code>commit</code> skill。但 <code>refactor</code>、<code>review-diff</code> 的 subagent 根本看不见 <code>commit</code>，照样提交没跑测试的代码。<br><span class="eg-good">✓ 修法：</span>宪法级规则属于 Kernel；<code>commit</code> skill 只写"怎么提交"的工艺。</div>
       </div>
     </div>
 
@@ -226,7 +226,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
           零件好不等于系统好。所有层（核心 prompt、每个 skill、每个 reference 文件、每个脚本）必须服务于同一个 north star，能形成<strong>自洽的推理链</strong>。任何一个零件的意图和整体系统矛盾，就会在某个边界产生无法预测的行为。
         </div>
         <div class="p-note">
-          检验方法：任取系统中的任意一个 skill，能否在它里面找到一句话，把它的存在追溯到核心 prompt 的某个原则？找不到 → 这个 skill 是浮空的，要么补 Soul anchor，要么删掉。
+          检验方法：任取系统中的任意一个 skill，能否在它里面找到一句话，把它的存在追溯到核心 prompt 的某个原则？找不到 → 这个 skill 是浮空的，要么补 Kernel anchor，要么删掉。
         </div>
       </div>
     </div>
@@ -273,7 +273,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
           先写方法论的 skill 让 agent 陷入机械执行；先写意图的 skill 让 agent 带着目的行动，在方法论没有覆盖的情况下也能做出合理判断。信任模型的智能，堵不如疏。
         </div>
         <div class="p-note" style="border-left-color:var(--accent)">
-          <strong>意图是方向，压力是燃料。</strong>光"意图优先 + 信任模型"还不够——skill 只拥有<strong>方法（method）</strong>，而 agent 的<strong>姿态（posture）和责任感</strong>必须独立于任何 skill、每轮常驻（属于 Soul 层）。否则 agent 会用 skill 的工艺优雅地放过真实缺陷。把责任感拉满的四件事：
+          <strong>意图是方向，压力是燃料。</strong>光"意图优先 + 信任模型"还不够——skill 只拥有<strong>方法（method）</strong>，而 agent 的<strong>姿态（posture）和责任感</strong>必须独立于任何 skill、每轮常驻（属于 Kernel 层）。否则 agent 会用 skill 的工艺优雅地放过真实缺陷。把责任感拉满的四件事：
         </div>
         <div class="p-note" style="border-left-color:var(--accent)">
           <strong>① 把失败代价写实</strong>，不要写抽象警告。一行具体场景："凌晨被叫醒 → 数据已上论坛撤不回 → 律师和监管在通话"——账单在生产环境兑现，不在评审记录里。<br>
@@ -299,8 +299,23 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
           Skill 的粒度要和它服务的 regime 匹配。太粗：一个 skill 想覆盖所有情况，trigger 变得模糊，内容相互干扰 → 按 regime 拆。太细：内容太单薄、撑不起一个独立 regime → 合并进父 skill 或降为 reference 文件。<strong>正确粒度的标志</strong>：读 description 就能清楚知道"在什么情况下用这个"，读完 SKILL.md 之后 agent 知道"在这个 regime 里如何行动"。衡量长短不看行数，看密度——<strong>言之有物、不拖沓、同时讲清楚</strong>：只要每句都在传递模型还不知道的信息，该长就长；为压缩而牺牲清晰，才是真问题。
         </div>
         <div class="p-note">
-          测试：把这个 skill 的 description 给不了解系统的人看，他能判断"现在这个情况该不该用它"吗？如果要解释很多背景才能判断 → 粒度有问题，要么 trigger 不准，要么 skill 太粗。
+          测试：把这个 skill 的 description 给不了解系统的人看，他能判断“现在这个情况该不该用它”吗？如果要解释很多背景才能判断 → 粒度有问题，要么 trigger 不准，要么 skill 太粗。
         </div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">7</div>
+      <div class="p-body">
+        <div class="p-tagline">Skill 自带质检 · 自包含自检</div>
+        <div class="p-name">每个 skill 自带一个可执行的自检</div>
+        <div class="p-desc">
+          不会自检的 skill 带着静默失败上线。每个 skill 携带一个<strong>可执行</strong>的自检——脚本、夹具或输出不变量——验证自己的触发前置、输出契约与证据链，并随系统评估回路和 CI 闸一起跑。文字自我声明不算自检：实证评估工作显示，纯文本声称恰恰是自动验证最不可靠的地方；而大多数真实缺陷长在<strong>“声明意图 ↔ 实现”的边界</strong>上——自检就是驻在这条边界上、随每次运行触发的绊线。
+        </div>
+        <div class="p-note">
+          自检要薄——一个测试文件或一步验证，不是每个 skill 背一篇小作文（与粒度纪律对齐）。也要诚实面对局限：确实无法机械探测的 skill，必须在「不处理/边界」里声明这一点，让“没有自检”成为一个被记录的决定，而不是疏忽。
+        </div>
+        <div class="eg"><span class="eg-bad">❌ 典型错误：</span>SKILL.md 结尾写一句“务必验证输出”——一句没有任何闸能执行的散文承诺。三周后 skill 静默 no-op，没人发现，因为评估回路只问“这个零件存在吗、触发准吗”，不问“这个零件说的还是真的吗”。<br><span class="eg-good">✓ 修法：</span>在 SKILL.md 旁边放 <code>scripts/selfcheck.py</code>（或夹具+期望输出），接进评估回路；自检变红，闸上拦住这次改动，而不是凌晨两点在生产里发现。</div>
       </div>
     </div>
 
@@ -316,7 +331,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 
   <div class="buckets">
     <div class="bucket">
-      <span class="bucket-badge b-soul">Soul / 核心 prompt</span>
+      <span class="bucket-badge b-soul">Kernel / 核心 prompt</span>
       <div class="bucket-title">常驻，每轮都在</div>
       <div class="bucket-when">无论哪个角色在运行，这里的内容总是存在于 context 里</div>
       <div class="bucket-rule">放进来的测试：</div>
@@ -368,7 +383,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
       <div class="mrl">使用者变了</div>
       <div class="mc go">
         <div class="gtag t-go">建 2 个独立 skill</div>
-        两个维度都变。分别写 skill，各有自己的 trigger、Soul anchor、边界声明。永不共享 SKILL.md。
+        两个维度都变。分别写 skill，各有自己的 trigger、Kernel anchor、边界声明。永不共享 SKILL.md。
       </div>
       <div class="mc go">
         <div class="gtag t-go">建 2 个独立 skill</div>
@@ -388,7 +403,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
   </div>
 
   <div style="margin-top:1rem;font-size:.8rem;color:var(--muted);line-height:1.6">
-    <strong style="color:var(--text)">多角色协作时：</strong>设一个 planner skill（负责编排、路由、生命周期）+ N 个 agent sub-skills（各自的意图和方法论）。Planner 只管调度，不管执行。所有 agent 共享的宪法规则 → Soul，不重复写进每个 sub-skill。
+    <strong style="color:var(--text)">多角色协作时：</strong>设一个 planner skill（负责编排、路由、生命周期）+ N 个 agent sub-skills（各自的意图和方法论）。Planner 只管调度，不管执行。所有 agent 共享的宪法规则 → Kernel，不重复写进每个 sub-skill。
   </div>
 </section>
 
@@ -397,7 +412,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 <section class="sec">
   <div class="sec-eye">原则 5 展开 · SKILL.md Anatomy</div>
   <h2 class="sec-title">SKILL.md 的结构：意图在前，方法论在后</h2>
-  <p class="sec-sub">这里只列与<strong>系统自洽</strong>相关的结构钩子（Soul anchor 追溯、Not-for 契约、智慧/法律分层）；单个字段怎么写得好，见官方指南。SKILL.md 主体留给文字和方法论：重代码 → scripts/，决策树与领域事实 → reference/（短示例片段内联无妨）。注：YAML 里 Claude 官方只强制 name 和 description 两个字段；下表里标"必须"的是<strong>本方法论的约定</strong>（用来保证系统自洽），不是平台的硬性要求。</p>
+  <p class="sec-sub">这里只列与<strong>系统自洽</strong>相关的结构钩子（Kernel anchor 追溯、Not-for 契约、智慧/法律分层）；单个字段怎么写得好，见官方指南。SKILL.md 主体留给文字和方法论：重代码 → scripts/，决策树与领域事实 → reference/（短示例片段内联无妨）。注：YAML 里 Claude 官方只强制 name 和 description 两个字段；下表里标"必须"的是<strong>本方法论的约定</strong>（用来保证系统自洽），不是平台的硬性要求。</p>
 
   <div class="anatomy">
     <div class="an">
@@ -407,7 +422,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
     </div>
     <div class="an">
       <div class="an-r req">必须</div>
-      <div class="an-f"><div class="an-fn">Soul anchor</div><div class="an-fc">**Soul anchor:** `id`</div></div>
+      <div class="an-f"><div class="an-fn">Kernel anchor</div><div class="an-fc">**Kernel anchor:** `id`</div></div>
       <div class="an-d">追溯到核心 prompt 里的具体原则。没有这行，skill 是浮空的——审阅者和 agent 都无法验证系统是否自洽。</div>
     </div>
     <div class="an">
@@ -443,7 +458,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 <section class="sec">
   <div class="sec-eye">常见问题诊断 · Six Failure Modes</div>
   <h2 class="sec-title">Skill 的六种病态 <span style="font-family:-apple-system,sans-serif;font-size:.9rem;color:var(--muted);font-weight:400">What Goes Wrong</span></h2>
-  <p class="sec-sub">先把代价写实，再看分类——账单在生产环境兑现，不在设计文档里。<strong>Trigger 冲突</strong>：两个 skill 在同一 turn 都 fire，凌晨 02:00 agent 选错、发出错的交接产物、planner 在误读的意图上建计划，天亮时系统已基于错误前提执行了上百个动作——post-mortem 点名的是谁让 trigger 重叠。<strong>覆盖空白</strong>：周五 17:00 发布压力下，agent 撞上一个没有 skill 接管的真实状态，抓起"probably fine / 留到下一轮"即兴一个答案，部署上线；周一回归套件才抓到，但周五的部署已经到了用户手里——留下那个矩阵格子没主的人，等于对它签字。<strong>浮空 skill</strong>：追溯不到 Soul 原则的 skill 没东西拴住它，你删了兄弟的 reference，它的 trigger 还指向被删的文件，三周后审计发现它从那以后每次调用都在静默空转——没查入站指针就降级 reference 的人，拥有这段停机时间。你对未浮现的空白和重叠负责——把这个背上。</p>
+  <p class="sec-sub">先把代价写实，再看分类——账单在生产环境兑现，不在设计文档里。<strong>Trigger 冲突</strong>：两个 skill 在同一 turn 都 fire，凌晨 02:00 agent 选错、发出错的交接产物、planner 在误读的意图上建计划，天亮时系统已基于错误前提执行了上百个动作——post-mortem 点名的是谁让 trigger 重叠。<strong>覆盖空白</strong>：周五 17:00 发布压力下，agent 撞上一个没有 skill 接管的真实状态，抓起"probably fine / 留到下一轮"即兴一个答案，部署上线；周一回归套件才抓到，但周五的部署已经到了用户手里——留下那个矩阵格子没主的人，等于对它签字。<strong>浮空 skill</strong>：追溯不到 Kernel 原则的 skill 没东西拴住它，你删了兄弟的 reference，它的 trigger 还指向被删的文件，三周后审计发现它从那以后每次调用都在静默空转——没查入站指针就降级 reference 的人，拥有这段停机时间。你对未浮现的空白和重叠负责——把这个背上。</p>
 
   <div class="ill-grid">
     <div class="ill">
@@ -459,12 +474,12 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
     <div class="ill">
       <div class="ill-name">两个角色共享一个 SKILL.md</div>
       <div class="ill-sign">两个不同 agent 用同一个 skill 文件，意图、智慧、产出都不一样但被迫合并。</div>
-      <div class="ill-fix">按角色拆分。共用的方法论 → reference 文件。共用的规则 → Soul 或宪法 skill。</div>
+      <div class="ill-fix">按角色拆分。共用的方法论 → reference 文件。共用的规则 → Kernel 或宪法 skill。</div>
     </div>
     <div class="ill">
       <div class="ill-name">层级放错</div>
-      <div class="ill-sign">跨角色的宪法规则藏进了某一个角色的 L1 skill（其他角色看不见）。或角色专属的内容进了 Soul（每轮浪费）。</div>
-      <div class="ill-fix">所有角色都需要 → Soul。只有这个角色需要 → L1 skill。只在特定子任务需要 → reference。</div>
+      <div class="ill-sign">跨角色的宪法规则藏进了某一个角色的 L1 skill（其他角色看不见）。或角色专属的内容进了 Kernel（每轮浪费）。</div>
+      <div class="ill-fix">所有角色都需要 → Kernel。只有这个角色需要 → L1 skill。只在特定子任务需要 → reference。</div>
     </div>
     <div class="ill">
       <div class="ill-name">SKILL.md 被实现细节淹没</div>
@@ -487,7 +502,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 
   <div class="review">
     <div class="rv"><div class="rv-n">1</div><div class="rv-b"><div class="rv-q">每个 skill 对应唯一的 (使用者, 场景) 组合吗？</div><div class="rv-d">如果两个 skill 服务相同的 agent 和相同的 trigger 条件，合并它们。Regime 相同 → 不需要两个 skill。</div></div></div>
-    <div class="rv"><div class="rv-n">2</div><div class="rv-b"><div class="rv-q">所有 skill 能追溯到 Soul 里的具体原则吗？</div><div class="rv-d">每个 skill 能完成："这个 skill 服务于 Soul 原则 [X]，因为……"。完成不了 → 要么 Soul 缺这个节点，要么 skill 不属于这个系统。</div></div></div>
+    <div class="rv"><div class="rv-n">2</div><div class="rv-b"><div class="rv-q">所有 skill 能追溯到 Kernel 里的具体原则吗？</div><div class="rv-d">每个 skill 能完成："这个 skill 服务于 Kernel 原则 [X]，因为……"。完成不了 → 要么 Kernel 缺这个节点，要么 skill 不属于这个系统。</div></div></div>
     <div class="rv"><div class="rv-n">3</div><div class="rv-b"><div class="rv-q">任意系统状态最多触发一个 skill 吗？</div><div class="rv-d">把所有 skill 的 description 放一起看，找交集。有交集 → trigger 冲突，修排除声明。完整状态空间覆盖了吗？有空白 → 补 skill 或明确记录。</div></div></div>
     <div class="rv"><div class="rv-n">4</div><div class="rv-b"><div class="rv-q">SKILL.md 有没有被重代码或实现细节淹没？</div><div class="rv-d">扫描成段代码、长决策树、数据 schema（短示例无妨）。发现了 → 移到 <code>scripts/</code> 或 <code>reference/</code>。SKILL.md 是方法论文档，不是实现文档。</div></div></div>
     <div class="rv"><div class="rv-n">5</div><div class="rv-b"><div class="rv-q">所有 reference 文件都有 skill 指向它们吗？</div><div class="rv-d">在所有 SKILL.md 里搜索每个 reference 文件名。零命中 = 孤儿文件，agent 永远找不到它。加进某个 skill 的参考表，或者删掉。</div></div></div>
@@ -501,7 +516,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 <section class="sec">
   <div class="sec-eye">实证回路 · Empirical Verification</div>
   <h2 class="sec-title">第七件事：评估整个系统，而不是单个零件 <span style="font-family:-apple-system,sans-serif;font-size:.9rem;color:var(--muted);font-weight:400">Evaluate the System, Not Just the Parts</span></h2>
-  <p class="sec-sub">前面六条原则加七问，审的是<strong>静态设计</strong>的自洽性——读着对，未必跑着对。系统是否真的覆盖了状态空间、转移是否真的确定、改一处会不会碰倒他处，只有把它放回真实输入里跑才知道。<br><span style="color:var(--blue)">单 skill 评估问"这个零件能用吗"；系统级评估问"零件装在一起，覆盖全、转移准、改一处不坏他处、串成 pipeline 还跑得通吗"。</span></p>
+  <p class="sec-sub">前面七条原则加七问，审的是<strong>静态设计</strong>的自洽性——读着对，未必跑着对。系统是否真的覆盖了状态空间、转移是否真的确定、改一处会不会碰倒他处,只有把它放回真实输入里跑才知道。<br><span style="color:var(--blue)">单 skill 评估问"这个零件能用吗";系统级评估问"零件装在一起,覆盖全、转移准、改一处不坏他处、串成 pipeline 还跑得通吗"。</span></p>
 
   <div class="review">
     <div class="rv"><div class="rv-n">1</div><div class="rv-b"><div class="rv-q">先关掉 skill 跑一遍：建立基线（baseline without skill）</div><div class="rv-d">要验证一个 skill 是否真有用，先把它从系统里摘掉，让 agent 在裸状态下跑同一组任务，记录它在哪里失败、怎么失败。这个失败画面就是基线，也是这个 skill 存在的理由。<strong>没有可复现的失败基线，就别写 skill</strong>——你无法证明加进来的零件不是在解决一个本来就不存在的问题。评估场景是系统的事实来源：先有失败的场景，再有 skill。</div></div></div>
@@ -512,7 +527,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 
     <div class="rv"><div class="rv-n">4</div><div class="rv-b"><div class="rv-q">跨 agent 输出契约测试：校验产物，不校验过程</div><div class="rv-d">agent 之间靠固定 artifact 通信（约定的路径、字段、格式），这就是系统的接口契约。为每个交接点写只检查产物的测试：上游产出的 artifact 是否满足下游声明依赖的结构与字段；缺字段、改格式、路径漂移都要被测出来。契约这类结构校验，是整套评估里少数能做成<strong>硬断言</strong>的部分；多数行为评估仍靠自然语言 rubric 由模型判分（见本节末注）。契约绿了，你才能放心替换任一 skill 的内部实现而不牵动整条链路——这正是"输出契约 / 可演化性"在测试层的落地。</div></div></div>
 
-    <div class="rv"><div class="rv-n">5</div><div class="rv-b"><div class="rv-q">改一处不坏他处：系统级回归套件</div><div class="rv-d">skill 之间通过 Soul、共享 reference、trigger 边界、输出契约彼此咬合，改一个常会在远处碰倒另一个。把基线、消歧、覆盖、契约这几组测试合成<strong>一个回归套件</strong>，任何 skill 改动后整体重跑，而不只跑被改 skill 自己的用例。系统级缺陷的典型形态正是"单看每个 skill 都对，组合起来错"——回归套件就是专门抓这种隐性耦合断裂的安全网。</div></div></div>
+    <div class="rv"><div class="rv-n">5</div><div class="rv-b"><div class="rv-q">改一处不坏他处：系统级回归套件</div><div class="rv-d">skill 之间通过 Kernel、共享 reference、trigger 边界、输出契约彼此咬合，改一个常会在远处碰倒另一个。把基线、消歧、覆盖、契约这几组测试合成<strong>一个回归套件</strong>，任何 skill 改动后整体重跑，而不只跑被改 skill 自己的用例。系统级缺陷的典型形态正是"单看每个 skill 都对，组合起来错"——回归套件就是专门抓这种隐性耦合断裂的安全网。</div></div></div>
 
     <div class="rv"><div class="rv-n">6</div><div class="rv-b"><div class="rv-q">端到端编排 + 多模型分级（Haiku / Sonnet / Opus）</div><div class="rv-d">最后跑全链路：给一个需要多角色协作的真实任务，让 planner 从头编排到产出最终交付，断言整条指挥链——路由有没有选对、生命周期有没有推进对、最终产物是否仍指向 north star。同一套场景在 Haiku / Sonnet / Opus 上各跑一遍：弱模型会把含糊的 trigger 和过度自由的指令放大成失败，强模型则会暴露过度约束。能在最弱模型上稳定走完全链路的系统，才是真正确定的系统。</div></div></div>
   </div>

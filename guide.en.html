@@ -136,7 +136,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
     <div style="margin-bottom:1rem;font-size:.7rem;letter-spacing:.06em"><span style="color:rgba(255,255,255,.7);font-weight:600">English</span> <span style="color:rgba(255,255,255,.2);margin:0 .4rem">·</span> <a href="./skill-authoring-guide.html" style="color:rgba(255,255,255,.45);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:.1rem">中文</a></div>
     <div class="hdr-eye">System of Skills · Methodology Reference</div>
     <h1>Design a skill collection as a <em>coherent system</em></h1>
-    <p class="hdr-sub">How to write a single skill — Anthropic's official guide covers that. This is the layer above: how a collection of skills and multiple agents form a self-consistent, evolvable, verifiable system. Six design principles + an empirical evaluation loop.</p>
+    <p class="hdr-sub">How to write a single skill — Anthropic's official guide covers that. This is the layer above: how a collection of skills and multiple agents form a self-consistent, evolvable, verifiable system. Seven design principles + an empirical evaluation loop.</p>
     <div class="hdr-pills">
       <span class="pill">Persistence Gradient</span>
       <span class="pill">System Coherence</span>
@@ -144,6 +144,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
       <span class="pill">Orthogonal Coverage</span>
       <span class="pill">Flow</span>
       <span class="pill">Granularity</span>
+      <span class="pill">Self-Contained Verification</span>
       <span class="pill">Eval Loop</span>
     </div>
   </div>
@@ -156,7 +157,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
   <div class="positioning">
     <div class="pos-eye">What this guide is — and isn't</div>
     <p class="pos-lead">This is not a guide to writing a good <strong>single</strong> skill — progressive disclosure, description fields, degrees of freedom: <a href="https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Anthropic's official best-practices</a> covers that thoroughly.</p>
-    <p class="pos-body">This guide addresses the layer above: <strong>how a collection of skills and multiple agents forms a coherent system.</strong> Think of each skill as a module, its trigger as an interface, its output as a contract, and the core prompt as the kernel. When modules multiply and agents start orchestrating each other, <strong>piece-level correctness no longer implies system-level correctness.</strong> That's when you need systems engineering: coverage, orthogonality, interface contracts, regression, end-to-end verification. The six principles below handle <strong>static coherence</strong>; the evaluation loop handles <strong>empirical verification</strong>.</p>
+    <p class="pos-body">This guide addresses the layer above: <strong>how a collection of skills and multiple agents forms a coherent system.</strong> Think of each skill as a module, its trigger as an interface, its output as a contract, and the core prompt as the kernel. When modules multiply and agents start orchestrating each other, <strong>piece-level correctness no longer implies system-level correctness.</strong> That's when you need systems engineering: coverage, orthogonality, interface contracts, regression, end-to-end verification. The seven principles below handle <strong>static coherence</strong>; the evaluation loop handles <strong>empirical verification</strong>.</p>
   </div>
 </section>
 
@@ -168,8 +169,8 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
   </div>
 
   <div class="sec-eye">Core Principles</div>
-  <h2 class="sec-title">Six Principles</h2>
-  <p class="sec-sub">These six aren't independent rules — they're an interlocking system. Each answers one fundamental design question.</p>
+  <h2 class="sec-title">Seven Principles</h2>
+  <p class="sec-sub">These seven aren't independent rules — they're an interlocking system. Each answers one fundamental design question.</p>
 
   <div class="principles">
 
@@ -179,12 +180,12 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
         <div class="p-tagline">Where Does It Live · Persistence Gradient</div>
         <div class="p-name">Always-on → On-demand → Reference material</div>
         <div class="p-desc">
-          Where knowledge lives is determined by <strong>frequency of use</strong>, not importance. What must be present every turn goes in the core prompt (Soul); what's only needed for a specific role or scenario goes in a skill; what's only needed for certain sub-tasks within a skill goes in <em>reference/</em> or <em>scripts/</em>.
+          Where knowledge lives is determined by <strong>frequency of use</strong>, not importance. What must be present every turn goes in the core prompt (Kernel); what's only needed for a specific role or scenario goes in a skill; what's only needed for certain sub-tasks within a skill goes in <em>reference/</em> or <em>scripts/</em>.
         </div>
         <div class="p-note">
           The test is not "how important is this?" but "how often is this needed?" A very important rule that's only needed in specific scenarios doesn't belong in the prompt — it belongs in a skill. Wrong layer = either burning context every turn or creating knowledge that's unreachable when needed.
         </div>
-        <div class="eg"><span class="eg-bad">❌ Typical mistake:</span> "Must run tests before committing" and "never commit secrets" — constitutional rules written into the <code>commit</code> skill. But <code>refactor</code> and <code>review-diff</code> subagents never see <code>commit</code>, so they skip tests and commit dirty code.<br><span class="eg-good">✓ Fix:</span> Constitutional rules belong in Soul. The <code>commit</code> skill only covers the mechanics of how to commit.</div>
+        <div class="eg"><span class="eg-bad">❌ Typical mistake:</span> "Must run tests before committing" and "never commit secrets" — constitutional rules written into the <code>commit</code> skill. But <code>refactor</code> and <code>review-diff</code> subagents never see <code>commit</code>, so they skip tests and commit dirty code.<br><span class="eg-good">✓ Fix:</span> Constitutional rules belong in Kernel. The <code>commit</code> skill only covers the mechanics of how to commit.</div>
       </div>
     </div>
 
@@ -197,7 +198,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
           Good parts don't guarantee a good system. Every layer — core prompt, each skill, each reference file, each script — must serve the same north star and form a <strong>self-consistent reasoning chain</strong>. Any piece whose intent contradicts the system will produce unpredictable behavior at its boundary.
         </div>
         <div class="p-note">
-          Test: pick any skill in the system. Can you find one sentence in it that traces its existence back to a specific principle in the core prompt? If not → the skill is floating. Either add the missing Soul anchor, or delete the skill.
+          Test: pick any skill in the system. Can you find one sentence in it that traces its existence back to a specific principle in the core prompt? If not → the skill is floating. Either add the missing Kernel anchor, or delete the skill.
         </div>
       </div>
     </div>
@@ -244,7 +245,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
           A skill that leads with methodology traps the agent in mechanical execution. A skill that leads with intent lets the agent act purposefully — making reasonable judgments even when the methodology doesn't have explicit coverage. Trust the model's intelligence; constrain less, direct more.
         </div>
         <div class="p-note" style="border-left-color:var(--accent)">
-          <strong>Intent is direction; pressure is fuel.</strong> "Intent first + trust the model" is not enough — a skill owns only <strong>method</strong>, while the agent's <strong>posture and responsibility</strong> must live independently of any skill, present every turn (it belongs in the Soul). Without it, the agent will use a skill's craft to wave real defects through elegantly. Four things to max out responsibility:
+          <strong>Intent is direction; pressure is fuel.</strong> "Intent first + trust the model" is not enough — a skill owns only <strong>method</strong>, while the agent's <strong>posture and responsibility</strong> must live independently of any skill, present every turn (it belongs in the Kernel). Without it, the agent will use a skill's craft to wave real defects through elegantly. Four things to max out responsibility:
         </div>
         <div class="p-note" style="border-left-color:var(--accent)">
           <strong>① Make the cost of failure concrete</strong>, not an abstract warning. One specific scene: "paged at 03:14 → the data dump is on a forum nobody can remove → the lawyer and regulator are on the phone." The bill arrives in production, not in the review transcript.<br>
@@ -275,6 +276,21 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
       </div>
     </div>
 
+    <div class="principle">
+      <div class="p-num">7</div>
+      <div class="p-body">
+        <div class="p-tagline">The Skill Checks Itself · Self-Contained Verification</div>
+        <div class="p-name">An executable self-check ships with every skill</div>
+        <div class="p-desc">
+          A skill that cannot check itself ships silent failures. Every skill carries an <strong>executable</strong> self-check — a script, fixture, or output invariant — probing its own trigger precondition, output contract, and evidence trail; it runs with the system evaluation loop and the CI gate. Prose self-assessment does not count: eval work shows plain-text claims are exactly where automated verification breaks down, and most real defects live at the <strong>boundary between declared intent and implementation</strong> — the self-check is the tripwire parked on that boundary, firing on every run.
+        </div>
+        <div class="p-note">
+          Keep the check thin — one test file or one verification step, never an essay (aligns with Granularity Discipline). And be honest about the limit: a skill that genuinely cannot be mechanically probed must declare that in its "Not for" boundary, so the absence of a check is a recorded decision, not an oversight.
+        </div>
+        <div class="eg"><span class="eg-bad">❌ Typical failure:</span> a SKILL.md that ends with "always verify your output" — a prose promise no gate can execute. Three weeks later the skill silently no-ops and nobody notices, because the eval loop only asked "does the piece exist and trigger?", never "is the piece still true?"<br><span class="eg-good">✓ Fix:</span> ship <code>scripts/selfcheck.py</code> (or a fixture + expected output) next to SKILL.md and wire it into the eval loop; a red self-check blocks the change at the gate — not at 02:00 in production.</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -287,7 +303,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 
   <div class="buckets">
     <div class="bucket">
-      <span class="bucket-badge b-soul">Soul / Core Prompt</span>
+      <span class="bucket-badge b-soul">Kernel / Core Prompt</span>
       <div class="bucket-title">Always present</div>
       <div class="bucket-when">This content is in context regardless of which role is active</div>
       <div class="bucket-rule">Put here if:</div>
@@ -339,7 +355,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
       <div class="mrl">User changed</div>
       <div class="mc go">
         <div class="gtag t-go">Build 2 independent skills</div>
-        Both dimensions changed. Write separate skills, each with its own trigger, Soul anchor, and boundary declaration. Never share SKILL.md.
+        Both dimensions changed. Write separate skills, each with its own trigger, Kernel anchor, and boundary declaration. Never share SKILL.md.
       </div>
       <div class="mc go">
         <div class="gtag t-go">Build 2 independent skills</div>
@@ -359,7 +375,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
   </div>
 
   <div style="margin-top:1rem;font-size:.8rem;color:var(--muted);line-height:1.6">
-    <strong style="color:var(--text)">Multi-agent coordination:</strong> one planner skill (orchestration, routing, lifecycle) + N agent sub-skills (each with its own intent and methodology). Planner manages scheduling, not execution. Constitutional rules shared by all agents → Soul, not duplicated into each sub-skill.
+    <strong style="color:var(--text)">Multi-agent coordination:</strong> one planner skill (orchestration, routing, lifecycle) + N agent sub-skills (each with its own intent and methodology). Planner manages scheduling, not execution. Constitutional rules shared by all agents → Kernel, not duplicated into each sub-skill.
   </div>
 </section>
 
@@ -378,7 +394,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
     </div>
     <div class="an">
       <div class="an-r req">Req</div>
-      <div class="an-f"><div class="an-fn">Soul anchor</div><div class="an-fc">**Soul anchor:** `id`</div></div>
+      <div class="an-f"><div class="an-fn">Kernel anchor</div><div class="an-fc">**Kernel anchor:** `id`</div></div>
       <div class="an-d">Traces to a specific principle in the core prompt. Without this, the skill is floating — reviewers and agents can't verify system coherence.</div>
     </div>
     <div class="an">
@@ -414,7 +430,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 <section class="sec">
   <div class="sec-eye">Diagnostics · Six Failure Modes</div>
   <h2 class="sec-title">What Goes Wrong</h2>
-  <p class="sec-sub">Make the cost concrete before the taxonomy — the bill arrives in production, not in a design doc. <strong>Trigger conflict:</strong> two skills both fire on the same turn; at 02:00 the agent picks the wrong one, emits the wrong handoff artifact, and the planner builds a plan on a misread intent — by morning the system has taken hundreds of actions on a false premise; the post-mortem names whoever let the triggers overlap. <strong>Coverage gap:</strong> Friday 17:00, under release pressure, the agent hits a real state no skill owns; it reaches for "probably fine / leave it for the next pass," improvises an answer, and the deploy ships — Monday the regression suite catches it, but the Friday deploy already reached users; whoever left that matrix cell without an owner signed off on it. <strong>Floating skill:</strong> a skill that can't be traced to a Soul principle has nothing tying it down; you delete a sibling's reference, this skill's trigger still points at the deleted file, and three weeks later an audit shows it has been silently no-op'ing on every call since — whoever demoted the reference without checking inbound pointers owns that downtime. You sign off on the gaps and overlaps you don't surface — carry that.</p>
+  <p class="sec-sub">Make the cost concrete before the taxonomy — the bill arrives in production, not in a design doc. <strong>Trigger conflict:</strong> two skills both fire on the same turn; at 02:00 the agent picks the wrong one, emits the wrong handoff artifact, and the planner builds a plan on a misread intent — by morning the system has taken hundreds of actions on a false premise; the post-mortem names whoever let the triggers overlap. <strong>Coverage gap:</strong> Friday 17:00, under release pressure, the agent hits a real state no skill owns; it reaches for "probably fine / leave it for the next pass," improvises an answer, and the deploy ships — Monday the regression suite catches it, but the Friday deploy already reached users; whoever left that matrix cell without an owner signed off on it. <strong>Floating skill:</strong> a skill that can't be traced to a Kernel principle has nothing tying it down; you delete a sibling's reference, this skill's trigger still points at the deleted file, and three weeks later an audit shows it has been silently no-op'ing on every call since — whoever demoted the reference without checking inbound pointers owns that downtime. You sign off on the gaps and overlaps you don't surface — carry that.</p>
 
   <div class="ill-grid">
     <div class="ill">
@@ -430,12 +446,12 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
     <div class="ill">
       <div class="ill-name">Two roles sharing one SKILL.md</div>
       <div class="ill-sign">Two different agents use the same skill file — different intent, wisdom, and output forced to merge.</div>
-      <div class="ill-fix">Split by role. Shared methodology → reference file. Shared rules → Soul or constitutional skill.</div>
+      <div class="ill-fix">Split by role. Shared methodology → reference file. Shared rules → Kernel or constitutional skill.</div>
     </div>
     <div class="ill">
       <div class="ill-name">Wrong layer</div>
-      <div class="ill-sign">Cross-role constitutional rules buried in one role's L1 skill (others can't see it). Or role-specific content in Soul (wasting context every turn).</div>
-      <div class="ill-fix">Needed by all roles → Soul. Only this role → L1 skill. Only for specific sub-tasks → reference.</div>
+      <div class="ill-sign">Cross-role constitutional rules buried in one role's L1 skill (others can't see it). Or role-specific content in Kernel (wasting context every turn).</div>
+      <div class="ill-fix">Needed by all roles → Kernel. Only this role → L1 skill. Only for specific sub-tasks → reference.</div>
     </div>
     <div class="ill">
       <div class="ill-name">Heavy code in SKILL.md</div>
@@ -458,7 +474,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
 
   <div class="review">
     <div class="rv"><div class="rv-n">1</div><div class="rv-b"><div class="rv-q">Does each skill map to a unique (user, scenario) pair?</div><div class="rv-d">If two skills serve the same agent with the same trigger conditions, merge them. Same regime = no need for two skills.</div></div></div>
-    <div class="rv"><div class="rv-n">2</div><div class="rv-b"><div class="rv-q">Can every skill be traced to a specific principle in the Soul?</div><div class="rv-d">Each skill should complete: "This skill serves Soul principle [X] because…" Can't complete it → either Soul is missing the node, or the skill doesn't belong in this system.</div></div></div>
+    <div class="rv"><div class="rv-n">2</div><div class="rv-b"><div class="rv-q">Can every skill be traced to a specific principle in the Kernel?</div><div class="rv-d">Each skill should complete: "This skill serves Kernel principle [X] because…" Can't complete it → either Kernel is missing the node, or the skill doesn't belong in this system.</div></div></div>
     <div class="rv"><div class="rv-n">3</div><div class="rv-b"><div class="rv-q">Is triggering unambiguous for any system state?</div><div class="rv-d">Put all skill descriptions side by side and look for overlaps. Have overlaps → trigger conflict, fix exclusion declarations. Complete state space covered? Have gaps → add a skill or explicitly document.</div></div></div>
     <div class="rv"><div class="rv-n">4</div><div class="rv-b"><div class="rv-q">Is SKILL.md free of heavy code or implementation details?</div><div class="rv-d">Scan for code blocks, decision trees, data schema (short examples are fine). Found some → move to <code>scripts/</code> or <code>reference/</code>. SKILL.md is a methodology document, not an implementation document.</div></div></div>
     <div class="rv"><div class="rv-n">5</div><div class="rv-b"><div class="rv-q">Does every reference file have a skill pointing to it?</div><div class="rv-d">Search every SKILL.md for each reference filename. Zero hits = orphan file, agent will never find it. Add to some skill's reference table, or delete.</div></div></div>
@@ -479,7 +495,7 @@ footer{max-width:820px;margin:4rem auto 0;padding:1.8rem 2rem 0;border-top:2px s
     <div class="rv"><div class="rv-n">2</div><div class="rv-b"><div class="rv-q">Trigger disambiguation regression: selection must be deterministic</div><div class="rv-d">Feed all skill descriptions as detection inputs across boundary and ambiguous scenarios. For each input: which skill actually fired? One state fires two → trigger ambiguity. Should have fired, didn't → trigger failure. <strong>Observation recipe:</strong> for each test input, require the agent to emit the single skill name it would activate before acting, and record that name as the firing observation — this reconciles "which should fire" (model-graded judge) with "which actually fired in the harness" (runtime selection), with no in-harness hook needed. Lock this detection set as a rerunnable regression suite. Run it on every description change — you'll miss overlaps reading them by hand. <strong>This step also tests whether responsibility holds:</strong> inject pressure scenarios (time pressure / sunk cost / authority pressure) and watch whether the agent reaches for a banned phrase ("probably fine" / "leave it for the next pass" / "diff is too small") to wave through a skill that should have fired — a trigger that survives pressure is a trigger that's truly deterministic.</div></div></div>
     <div class="rv"><div class="rv-n">3</div><div class="rv-b"><div class="rv-q">Coverage gap detection: no black holes in the state space</div><div class="rv-d">Enumerate real combinations across the user × scenario matrix. For each cell: what does the system do with a request that lands here? Cells where no skill takes over are coverage gaps. <strong>How</strong> (don't enumerate infinitely): reuse step 2's probing technique — collect each skill's declared trigger predicate, probe the overlap boundary for every skill pair, then give each skill one "must fire" and one "must not fire" input. Any input where 0 skills fire = coverage gap; where multiple fire = conflict. <strong>Stopping rule:</strong> enumeration ends when every matrix cell either has a skill owner or is explicitly recorded as "intentionally uncovered" — the boundary is set by declared triggers, not by an infinite state space. List gaps explicitly — either fill with a skill or record as "intentionally uncovered." This is a regression item, not a one-time check.</div></div></div>
     <div class="rv"><div class="rv-n">4</div><div class="rv-b"><div class="rv-q">Cross-agent output contract tests: verify artifacts, not process</div><div class="rv-d">Agents communicate via fixed artifacts (agreed paths, fields, formats) — these are the system's interface contracts. Write tests that only check artifacts: does the upstream output satisfy the structure and fields the downstream declared it needs? Contracts are the rare part that can be hard-asserted; most behavioral evals use natural-language rubrics graded by model.</div></div></div>
-    <div class="rv"><div class="rv-n">5</div><div class="rv-b"><div class="rv-q">Change one, test everything: system-wide regression suite</div><div class="rv-d">Skills couple through Soul, shared reference, trigger boundaries, and output contracts — changing one quietly breaks another. Combine baseline, disambiguation, coverage, and contract tests into <strong>one regression suite</strong>. Run the whole suite after any skill change, not just the changed skill's cases. System-level defects look exactly like "every piece is right, the combination is wrong."</div></div></div>
+    <div class="rv"><div class="rv-n">5</div><div class="rv-b"><div class="rv-q">Change one, test everything: system-wide regression suite</div><div class="rv-d">Skills couple through Kernel, shared reference, trigger boundaries, and output contracts — changing one quietly breaks another. Combine baseline, disambiguation, coverage, and contract tests into <strong>one regression suite</strong>. Run the whole suite after any skill change, not just the changed skill's cases. System-level defects look exactly like "every piece is right, the combination is wrong."</div></div></div>
     <div class="rv"><div class="rv-n">6</div><div class="rv-b"><div class="rv-q">End-to-end + multi-model (Haiku / Sonnet / Opus)</div><div class="rv-d">Finally, run the full pipeline: give a real task requiring multiple agents, let the planner orchestrate from start to final output. Assert the whole chain — routing, lifecycle, north star alignment. Run the same scenarios on Haiku / Sonnet / Opus: weaker models amplify ambiguous triggers and imprecise intent. A system that runs reliably on the weakest model is a truly deterministic system.</div></div></div>
   </div>
 

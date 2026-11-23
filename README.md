@@ -109,4 +109,6 @@ If a collection of agent skills is part of your workflow, this layer is coming f
 
 ---
 
-**By [k-r33](https://github.com/k-r33) @ [X32 Studio](https://github.com/X32Studio)** · MIT licensed. See [AUTHORS.md](./AUTHORS.md) for credits and acknowledgements.
+**By [Ruiyuan Kang (`k-r33`)](https://github.com/k-r33) @ [X32 Studio](https://x32studio.com)** (Kang & his Agent Team) · MIT licensed. See [AUTHORS.md](./AUTHORS.md) for credits and acknowledgements.
+
+Part of the **X32 Agentic Stack**: [`self-loop`](https://github.com/X32Studio/self-loop) (autonomous delivery loop) · [`System of Skills`](https://github.com/X32Studio/best-practice-for-skills-system) (skill architecture) · [`Argus`](https://github.com/X32Studio/Argus) (deep research) · [`Agent DAO`](https://github.com/X32Studio/agent-dao-public) (monograph).

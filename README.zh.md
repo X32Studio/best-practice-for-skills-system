@@ -109,4 +109,4 @@ cp -r skill/ ~/.claude/skills/system-of-skills/
 
 ---
 
-**作者：[k-r33](https://github.com/k-r33) @ [X32 Studio](https://github.com/X32Studio)** · MIT 协议。致谢与引用见 [AUTHORS.md](./AUTHORS.md)。
+**作者：[k-r33](https://github.com/k-r33) @ [X32 Studio](https://github.com/X32Studio)** · [MITNC-1.0 协议](./LICENSE)。致谢与引用见 [AUTHORS.md](./AUTHORS.md)。
